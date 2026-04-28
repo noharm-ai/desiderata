@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panorama da Obesidade em Crianças e Adolescentes - 2025</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation / Filters -->
+        <header class="top-nav">
+            <div class="nav-wrapper">
+                <div class="logo-area">
+                    <div class="logo-placeholder">DESIDERATA</div>
+                </div>
+                <div class="global-filters">
+                    <div class="filter-group">
+                        <label>Selecione Brasil, Região ou UF:</label>
+                        <select class="primary-select" id="filter-local">
+                            <option value="BR">🇧🇷 Brasil</option>
+                            <optgroup label="Regiões">
+                                <option value="N">Norte</option>
+                                <option value="NE">Nordeste</option>
+                                <option value="SDE">Sudeste</option>
+                                <option value="S">Sul</option>
+                                <option value="CO">Centro-Oeste</option>
+                            </optgroup>
+                            <optgroup label="Estados">
+                                <option value="AC">Acre</option>
+                                <option value="AL">Alagoas</option>
+                                <option value="AP">Amapá</option>
+                                <option value="AM">Amazonas</option>
+                                <option value="BA">Bahia</option>
+                                <option value="CE">Ceará</option>
+                                <option value="DF">Distrito Federal</option>
+                                <option value="ES">Espírito Santo</option>
+                                <option value="GO">Goiás</option>
+                                <option value="MA">Maranhão</option>
+                                <option value="MT">Mato Grosso</option>
+                                <option value="MS">Mato Grosso do Sul</option>
+                                <option value="MG">Minas Gerais</option>
+                                <option value="PA">Pará</option>
+                                <option value="PB">Paraíba</option>
+                                <option value="PR">Paraná</option>
+                                <option value="PE">Pernambuco</option>
+                                <option value="PI">Piauí</option>
+                                <option value="RJ">Rio de Janeiro</option>
+                                <option value="RN">Rio Grande do Norte</option>
+                                <option value="RS">Rio Grande do Sul</option>
+                                <option value="RO">Rondônia</option>
+                                <option value="RR">Roraima</option>
+                                <option value="SC">Santa Catarina</option>
+                                <option value="SP">São Paulo</option>
+                                <option value="SE">Sergipe</option>
+                                <option value="TO">Tocantins</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <span class="divider">- ou -</span>
+                    <div class="filter-group">
+                        <label>Selecione um município:</label>
+                        <select class="secondary-select" disabled>
+                            <option>Ir para um dos 5.570 municípios</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Ano:</label>
+                        <select class="primary-select warning-select" id="filter-ano">
+                            <option value="2025">2025</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard">
+            <div class="dashboard-header">
+                <h1 class="page-title">ESTADO NUTRICIONAL <span class="highlight" id="title-context">- BRASIL - 2025</span></h1>
+            </div>
+
+            <!-- Sub Filters -->
+            <section class="sub-filters">
+                <div class="filter-card">
+                    <label>Faixa Etária</label>
+                    <select id="filter-faixa">
+                        <option value="todos">De 0 a 19 anos</option>
+                        <optgroup label="Crianças (agrupado)">
+                            <option value="crianca_0_9">0 a 9 anos</option>
+                            <option value="crianca_0_4">0 a 4 anos</option>
+                            <option value="crianca_5_9">5 a 9 anos</option>
+                        </optgroup>
+                        <optgroup label="Crianças (granular)">
+                            <option value="crianca_0_6m">&lt; 6 meses</option>
+                            <option value="crianca_0_2">&lt; 2 anos</option>
+                            <option value="crianca_6m_2">6 meses a 1 ano</option>
+                            <option value="crianca_6m_5">6 meses a 4 anos</option>
+                            <option value="crianca_2_4">2 a 4 anos</option>
+                            <option value="crianca_5_6">5 a 6 anos</option>
+                            <option value="crianca_7_9">7 a 9 anos</option>
+                        </optgroup>
+                        <optgroup label="Adolescentes">
+                            <option value="adolescente">10 a 19 anos</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="filter-card">
+                    <label>Filtro por Sexo</label>
+                    <select id="filter-sexo">
+                        <option value="todos">👦👧 Todos</option>
+                        <option value="masculino">👦 Masculino</option>
+                        <option value="feminino">👧 Feminino</option>
+                    </select>
+                </div>
+                <div class="filter-card">
+                    <label>Filtro por Raça/cor</label>
+                    <select id="filter-raca">
+                        <option value="todos">Todas</option>
+                        <option value="preta">Preta</option>
+                        <option value="parda">Parda</option>
+                        <option value="branca">Branca</option>
+                        <option value="indigena">Indígena</option>
+                        <option value="amarela">Amarela</option>
+                    </select>
+                </div>
+                <div class="filter-card">
+                    <label>Modo de Visualização</label>
+                    <select id="filter-modo">
+                        <option value="simplificado">Simplificado</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Sex/race notice -->
+            <div id="filter-notice" class="filter-notice" style="display:none">
+                ⚠️ O relatório público do SISVAN não disponibiliza dados desagregados por sexo ou raça/cor para este indicador. Os valores exibidos correspondem ao total (todos).
+            </div>
+
+            <!-- Loading state -->
+            <div id="loading-overlay" class="loading-overlay">
+                <p>Carregando dados SISVAN 2025...</p>
+            </div>
+
+            <!-- Data Cards -->
+            <section class="data-grid" id="data-section">
+                <!-- Desnutrição -->
+                <div class="data-card card-blue-light">
+                    <div class="card-header">
+                        <h2>Desnutrição</h2>
+                        <span class="subtitle">Magreza Acentuada + Magreza</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="metric-row">
+                            <span class="big-number" id="val-desnutricao">–</span>
+                            <p class="metric-desc" id="desc-desnutricao">—</p>
+                        </div>
+                        <p class="source-text" id="src-desnutricao">De acordo com o SISVAN, em 2025 foram registrados — pessoas com risco de desnutrição.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn-outline-blue">Ver Gráfico</button>
+                    </div>
+                </div>
+
+                <!-- Peso Adequado -->
+                <div class="data-card card-blue-medium">
+                    <div class="card-header">
+                        <h2>Peso Adequado</h2>
+                        <span class="subtitle">Eutrofia</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="metric-row">
+                            <span class="big-number" id="val-eutrofia">–</span>
+                            <p class="metric-desc" id="desc-eutrofia">—</p>
+                        </div>
+                        <p class="source-text" id="src-eutrofia">De acordo com o SISVAN, em 2025 foram registrados — pessoas com IMC adequado para a sua idade.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn-outline-blue">Ver Gráfico</button>
+                    </div>
+                </div>
+
+                <!-- Excesso de Peso -->
+                <div class="data-card card-blue-dark">
+                    <div class="card-header">
+                        <h2>Excesso de Peso</h2>
+                        <span class="subtitle" id="subtitle-excesso">Risco de Sobrepeso + Sobrepeso + Obesidade</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="metric-row">
+                            <span class="big-number" id="val-excesso">–</span>
+                            <p class="metric-desc" id="desc-excesso">—</p>
+                        </div>
+                        <p class="source-text" id="src-excesso">De acordo com o SISVAN, em 2025 foram registrados — pessoas com excesso de peso.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn-outline-blue">Ver Gráfico</button>
+                        <button class="btn-solid-purple">Mobilize seu município</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Coverage Banner -->
+            <section class="coverage-banner">
+                <div class="banner-content">
+                    <h3 id="banner-title">Taxa de Cobertura IMC por Idade em 2025</h3>
+                    <div class="banner-metric">
+                        <span class="big-number-banner" id="val-cobertura">–</span>
+                        <p id="banner-desc">pessoas acompanhadas pelo SISVAN em 2025.</p>
+                    </div>
+                </div>
+                <div class="banner-action">
+                    <button class="btn-solid-blue">Ver Gráfico</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
